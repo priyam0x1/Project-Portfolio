@@ -86,9 +86,16 @@ const App = () => {
         Total Student : {students.length}
       </p>
       <div className="w-60">
-        {students.map((elem) => (
+        {students.length === 0 ? (
+          <h1 className="text-red-500 font-semibold">No Students Avaiable</h1>
+        ) : (
+          students.map((elem) => (
+            <StudentCard key={elem.id} student={elem} del={delFunction} />
+          ))
+        )}
+        {/* {students.map((elem) => (
           <StudentCard key={elem.id} student={elem} del={delFunction} />
-        ))}
+        ))} */}
       </div>
     </div>
   );
