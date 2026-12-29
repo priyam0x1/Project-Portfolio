@@ -1,7 +1,6 @@
 import React from "react";
 
-const StudentCard = ({ student }) => {
-  console.log(student);
+const StudentCard = ({ student, del }) => {
   return (
     <div className="flex justify-between w-160 mb-3">
       <div className="flex gap-2">
@@ -27,7 +26,12 @@ const StudentCard = ({ student }) => {
         </div>
       </div>
       <div>
-        <button className="text-xs text-red-600/90 bg-red-900/80 px-2 rounded object-cover transition-transform duration-300 ease-in-out hover:scale-110">
+        <button
+          onClick={() => {
+            del(student.id);
+          }}
+          className="text-xs text-red-600/90 bg-red-900/80 px-2 rounded object-cover transition-transform duration-300 ease-in-out hover:scale-110"
+        >
           Delete
         </button>
       </div>

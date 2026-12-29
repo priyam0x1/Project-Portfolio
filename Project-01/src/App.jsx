@@ -1,8 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import StudentCard from "./StudentCard";
 
 const App = () => {
-  let students = [
+  let [students, setStudents] = useState([
     {
       id: 1,
       name: "Rahul Sharma",
@@ -73,8 +73,12 @@ const App = () => {
       course: "React JS",
       image: "https://randomuser.me/api/portraits/women/29.jpg",
     },
-  ];
+  ]);
 
+  const delFunction = (id) => {
+    // let student = students.filter((elem) => elem.id !== id);
+    setStudents(students.filter((elem) => elem.id !== id));
+  };
   return (
     <div className="p-2 m-[10px] rounded outline-2 outline-white/25">
       <h1 className="text-xl font-semibold">Student Management</h1>
@@ -83,7 +87,7 @@ const App = () => {
       </p>
       <div className="w-60">
         {students.map((elem) => (
-          <StudentCard key={elem.id} student={elem} />
+          <StudentCard key={elem.id} student={elem} del={delFunction} />
         ))}
       </div>
     </div>
