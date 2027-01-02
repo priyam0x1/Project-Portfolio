@@ -1,6 +1,6 @@
 import React from "react";
 
-const MovieCard = ({ image, title, genre, rating }) => {
+const MovieCard = ({ image, title, genre, rating, del, id }) => {
   return (
     <div className="bg-white/25 flex flex-col rounded-2xl overflow-hidden">
       <div className="w-full overflow-hidden rounded-t-2xl">
@@ -18,7 +18,13 @@ const MovieCard = ({ image, title, genre, rating }) => {
             <i className="fa-solid fa-star text-xs mr-1.5"></i>
             {rating}
           </h6>
-          <i className="fa-regular fa-trash-can text-red-600"></i>
+          <button
+            onClick={() => {
+              del(id);
+            }}
+          >
+            <i className="fa-regular fa-trash-can text-red-600"></i>
+          </button>
         </div>
       </div>
     </div>

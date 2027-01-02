@@ -1,25 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import MovieCard from "./components/MovieCard.jsx";
 import DashCard from "./components/DashCard.jsx";
 
 const App = () => {
-  let dashboard = [
-    {
-      value: 5,
-      what: "Total Movies",
-    },
-    {
-      value: 2,
-      what: "Watched",
-    },
-    {
-      value: 3,
-      what: "Family Friendly",
-    },
-  ];
-
-  let movies = [
+  let [movies, setMovies] = useState([
     {
       id: 1,
       title: "Inception",
@@ -140,7 +125,27 @@ const App = () => {
       watched: true,
       image: "https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg",
     },
+  ]);
+
+  let dashboard = [
+    {
+      value: movies.length,
+      what: "Total Movies",
+    },
+    {
+      value: movies.filter((elem) => elem.watched === true).length,
+      what: "Watched",
+    },
+    {
+      value: movies.filter((elem) => elem.rating >= 8.5).length,
+      what: "IMDb Rating : 8.5+",
+    },
   ];
+
+  let del = (id) => {
+    let newMovieList = movies.filter((elem) => elem.id !== id);
+    setMovies(newMovieList);
+  };
 
   return (
     <div className="p-10">
@@ -161,10 +166,12 @@ const App = () => {
         {movies.map((elem) => (
           <MovieCard
             key={elem.id}
+            id={elem.id}
             title={elem.title}
             genre={elem.genre}
             rating={elem.rating}
             image={elem.image}
+            del={del}
           />
         ))}
       </div>
