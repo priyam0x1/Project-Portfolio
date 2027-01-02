@@ -22,7 +22,14 @@ const App = () => {
   return (
     <div className="p-10">
       <Navbar />
-      <div className="flex gap-4 mt-7">
+      <div className="flex mt-3">
+        <h1 className="text-3xl font-bold">My Movie Watchlist</h1>
+        <i className="fa-solid fa-clapperboard text-2xl py-2 pl-4"></i>
+      </div>
+      <h3 className="mt-2 text-white/75 font-semibold">
+        Your Personal Collection Of Movies
+      </h3>
+      <div className="flex gap-4 mt-6">
         {dashboard.map((elem) => (
           <DashCard key={elem.what} value={elem.value} what={elem.what} />
         ))}
