@@ -162,18 +162,32 @@ const App = () => {
           <DashCard key={elem.what} value={elem.value} what={elem.what} />
         ))}
       </div>
-      <div className="w-full grid grid-cols-4 auto-rows-fr gap-6 items-stretch mt-7">
-        {movies.map((elem) => (
-          <MovieCard
-            key={elem.id}
-            id={elem.id}
-            title={elem.title}
-            genre={elem.genre}
-            rating={elem.rating}
-            image={elem.image}
-            del={del}
-          />
-        ))}
+      <div className="flex justify-between mt-3">
+        <h2 className="text-3xl font-semibold">Your Movies</h2>
+        <input
+          className="border-2 py-1 px-3 w-80 text-white/45 rounded-xl text-xl"
+          type="text"
+          placeholder="Search Here"
+        ></input>
+      </div>
+      <div className="w-full grid grid-cols-4 auto-rows-fr gap-6 items-stretch mt-6">
+        {movies.length === 0 ? (
+          <h1 className="w-200 text-4xl text-red-500 font-extrabold">
+            No Movies Available
+          </h1>
+        ) : (
+          movies.map((elem) => (
+            <MovieCard
+              key={elem.id}
+              id={elem.id}
+              title={elem.title}
+              genre={elem.genre}
+              rating={elem.rating}
+              image={elem.image}
+              del={del}
+            />
+          ))
+        )}
       </div>
     </div>
   );
