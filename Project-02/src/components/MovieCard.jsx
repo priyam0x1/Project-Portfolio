@@ -1,18 +1,25 @@
 import React from "react";
 
-const MovieCard = () => {
+const MovieCard = ({ image, title, genre, rating }) => {
   return (
-    <div className="bg-green-900 flex flex-col w-70">
-      <div>
+    <div className="bg-white/25 flex flex-col rounded-2xl overflow-hidden">
+      <div className="w-full overflow-hidden rounded-t-2xl">
         <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxL8hemJjFbltd06RcHhn3e1WEdwMkI22Tc-r9DBVOaBuUAzOGZFlVcE6x&s=10"
+          src={image}
           alt="movie poster"
+          className="h-full w-full object-cover transition-transform duration-300 ease-in-out hover:scale-110"
         ></img>
       </div>
       <div className="p-3">
-        <h3>Movie Name</h3>
-        <p>Genre</p>
-        <h6>Rating</h6>
+        <h3 className="text-3xl font-semibold mb-2">{title}</h3>
+        <p className="text-white/75">{genre}</p>
+        <div className="flex justify-between mt-2 font-semibold">
+          <h6 className="text-yellow-400 text-l">
+            <i className="fa-solid fa-star text-xs mr-1.5"></i>
+            {rating}
+          </h6>
+          <i className="fa-regular fa-trash-can text-red-600"></i>
+        </div>
       </div>
     </div>
   );

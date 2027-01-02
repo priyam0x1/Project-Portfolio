@@ -19,6 +19,129 @@ const App = () => {
     },
   ];
 
+  let movies = [
+    {
+      id: 1,
+      title: "Inception",
+      genre: "Sci-Fi",
+      rating: 8.8,
+      watched: true,
+      image: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    },
+    {
+      id: 2,
+      title: "Titanic",
+      genre: "Romance",
+      rating: 7.9,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    },
+    {
+      id: 3,
+      title: "The Dark Knight",
+      genre: "Action",
+      rating: 9.0,
+      watched: true,
+      image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    },
+    {
+      id: 4,
+      title: "Avatar",
+      genre: "Fantasy",
+      rating: 7.9,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg",
+    },
+    {
+      id: 5,
+      title: "Interstellar",
+      genre: "Adventure",
+      rating: 8.7,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    },
+    {
+      id: 11,
+      title: "The Shawshank Redemption",
+      genre: "Drama",
+      rating: 9.3,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    },
+    {
+      id: 12,
+      title: "Forrest Gump",
+      genre: "Drama",
+      rating: 8.8,
+      watched: true,
+      image: "https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",
+    },
+    {
+      id: 13,
+      title: "Gladiator",
+      genre: "Action",
+      rating: 8.5,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg",
+    },
+    {
+      id: 14,
+      title: "The Matrix",
+      genre: "Sci-Fi",
+      rating: 8.7,
+      watched: true,
+      image: "https://image.tmdb.org/t/p/w500/p96dm7sCMn4VYAStA6siNz30G1r.jpg",
+    },
+    {
+      id: 15,
+      title: "Whiplash",
+      genre: "Drama",
+      rating: 8.5,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+    },
+    {
+      id: 16,
+      title: "The Wolf of Wall Street",
+      genre: "Biography",
+      rating: 8.2,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/pWHf4khOloNVfCxscsXFj3jj6gP.jpg",
+    },
+    {
+      id: 17,
+      title: "Parasite",
+      genre: "Thriller",
+      rating: 8.5,
+      watched: true,
+      image: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    },
+    {
+      id: 18,
+      title: "Coco",
+      genre: "Animation",
+      rating: 8.4,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg",
+    },
+    {
+      id: 19,
+      title: "Dune: Part Two",
+      genre: "Sci-Fi",
+      rating: 8.5,
+      watched: false,
+      image: "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+    },
+    {
+      id: 20,
+      title: "Top Gun: Maverick",
+      genre: "Action",
+      rating: 8.2,
+      watched: true,
+      image: "https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg",
+    },
+  ];
+
   return (
     <div className="p-10">
       <Navbar />
@@ -34,7 +157,17 @@ const App = () => {
           <DashCard key={elem.what} value={elem.value} what={elem.what} />
         ))}
       </div>
-      {/* <MovieCard /> */}
+      <div className="w-full grid grid-cols-4 auto-rows-fr gap-6 items-stretch mt-7">
+        {movies.map((elem) => (
+          <MovieCard
+            key={elem.id}
+            title={elem.title}
+            genre={elem.genre}
+            rating={elem.rating}
+            image={elem.image}
+          />
+        ))}
+      </div>
     </div>
   );
 };
